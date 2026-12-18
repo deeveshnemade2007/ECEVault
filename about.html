@@ -324,6 +324,11 @@
 
             document.getElementById('themeToggle').textContent =
                 theme === 'dark' ? '☀️' : '🌙';
+
+            const logo = document.querySelector('.logo');
+            if (logo) {
+                logo.src = theme === 'dark' ? 'logo-dark.png' : 'logo.png';
+            }
         }
 
         function toggleTheme() {

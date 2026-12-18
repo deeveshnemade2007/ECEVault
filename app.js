@@ -74,25 +74,37 @@ async function apiDelete(url) {
     return r.json();
 }
 
-/** Upload a single File object to the server */
+/** Upload a single File object directly to Supabase Storage via signed URL */
 async function apiUploadFile(file, semId, subject, category, desc) {
-    const buf = await file.arrayBuffer();
-    const r = await fetch('/api/upload', {
-        method: 'POST',
-        headers: {
-            'Content-Type': file.type || 'application/octet-stream',
-            'X-File-Name': encodeURIComponent(file.name),
-            'X-Subject': encodeURIComponent(subject),
-            'X-SemId': semId,
-            'X-Category': encodeURIComponent(category),
-            'X-Desc': encodeURIComponent(desc),
-            'X-Mime': file.type || 'application/octet-stream',
-            'X-Size': String(file.size),
-        },
-        body: buf,
+    const mimeType = file.type || 'application/octet-stream';
+    const initData = await apiPost('/api/upload/init', {
+        name: file.name,
+        semId,
+        subject,
+        size: file.size,
     });
-    if (!r.ok) throw new Error(`Upload failed: ${r.status}`);
-    return r.json();
+
+    const putRes = await fetch(initData.signedUrl, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': mimeType,
+        },
+        body: file,
+    });
+    if (!putRes.ok) {
+        throw new Error(`Storage upload failed: ${putRes.status}`);
+    }
+
+    return apiPost('/api/upload/complete', {
+        id: initData.id,
+        name: file.name,
+        semId,
+        subject,
+        category,
+        desc,
+        mimeType,
+        size: file.size,
+    });
 }
 
 /** Load all data (subjects + file metadata) from server */
@@ -107,12 +119,15 @@ function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('ecevault_theme', theme);
     const btn = document.getElementById('themeToggle');
+    const logo = document.getElementById('brandLogo');
     if (theme === 'dark') {
         btn.textContent = '🌙';
         btn.title = 'Switch to Light Mode';
+        if (logo) logo.src = 'logo-dark.png';
     } else {
         btn.textContent = '☀️';
         btn.title = 'Switch to Dark Mode';
+        if (logo) logo.src = 'logo.png';
     }
 }
 
