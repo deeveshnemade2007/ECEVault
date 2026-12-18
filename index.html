@@ -3,8 +3,13 @@
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="theme-color" content="#111827">
-    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#111827" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="ECEVault" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/icons/ecevault-192.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ECEVault — Every Resource. One Place.</title>
     <meta name="description" content="ECEVault is your one-stop hub for ECE study materials — assignments, manuals, question papers, and more. Organized by semester and subject." />
@@ -43,6 +48,11 @@
                 <!-- Admin Login -->
                 <button class="admin-login-btn" onclick="openModal('pwModal')" id="loginBtn">
           🔒 Admin
+        </button>
+
+                <!-- Install PWA -->
+                <button class="about-btn" id="installPwaBtn" onclick="installPwa()" style="display:none;">
+          📲 Install
         </button>
 
                 <!-- About Page -->
