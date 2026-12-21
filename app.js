@@ -399,19 +399,16 @@ function switchMainTab(tab) {
     const homeView = document.getElementById('homeView');
     const resourcesView = document.getElementById('resourcesView');
     const homeBtn = document.getElementById('navHomeBtn');
-    const resourcesBtn = document.getElementById('navResourcesBtn');
 
     if (tab === 'home') {
         homeView.classList.add('active');
         resourcesView.classList.remove('active');
-        homeBtn.classList.add('active');
-        resourcesBtn.classList.remove('active');
+        if (homeBtn) homeBtn.classList.add('active');
         document.body.classList.remove('on-resources-tab');
     } else {
         homeView.classList.remove('active');
         resourcesView.classList.add('active');
-        homeBtn.classList.remove('active');
-        resourcesBtn.classList.add('active');
+        if (homeBtn) homeBtn.classList.remove('active');
         document.body.classList.add('on-resources-tab');
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -424,30 +421,42 @@ function openSemesterFromHome(yearId, semId) {
     switchMainTab('resources');
 }
 
+function scrollToSyllabus() {
+    const syllabus = document.getElementById('homeSyllabus');
+    if (syllabus) syllabus.scrollIntoView({ behavior: 'smooth' });
+}
+
 function renderHomeView() {
     const home = document.getElementById('homeView');
     if (!home) return;
 
     const yearGroups = [
-        { yearId: 'y2', label: 'Second Year', sems: HOME_SEMESTERS.filter(s => s.yearId === 'y2') },
-        { yearId: 'y3', label: 'Third Year', sems: HOME_SEMESTERS.filter(s => s.yearId === 'y3') },
-        { yearId: 'y4', label: 'Fourth Year', sems: HOME_SEMESTERS.filter(s => s.yearId === 'y4') }
+        { yearId: 'y2', label: 'Second Year', themeClass: 'year-theme-2', sems: HOME_SEMESTERS.filter(s => s.yearId === 'y2') },
+        { yearId: 'y3', label: 'Third Year', themeClass: 'year-theme-3', sems: HOME_SEMESTERS.filter(s => s.yearId === 'y3') },
+        { yearId: 'y4', label: 'Fourth Year', themeClass: 'year-theme-4', sems: HOME_SEMESTERS.filter(s => s.yearId === 'y4') }
     ];
 
     const groupsHtml = yearGroups.map(group => `
-        <div class="home-year-section">
-            <h2 class="home-year-heading">${escHtml(group.label)}</h2>
+        <div class="home-year-block ${group.themeClass}">
+            <div class="home-year-header">
+                <h2 class="home-year-heading">${escHtml(group.label)}</h2>
+                <span class="home-year-line"></span>
+            </div>
             <div class="home-semesters-grid">
-                ${group.sems.map(sem => `
-                    <div class="home-sem-card" onclick="openSemesterFromHome('${sem.yearId}','${sem.semId}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSemesterFromHome('${sem.yearId}','${sem.semId}');}">
+                ${group.sems.map((sem, idx) => `
+                    <div class="home-sem-card card-variant-${sem.semId}" onclick="openSemesterFromHome('${sem.yearId}','${sem.semId}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSemesterFromHome('${sem.yearId}','${sem.semId}');}">
                         <div class="home-sem-card-header">
                             <span class="home-year-badge">${escHtml(sem.yearLabel)}</span>
-                            <span class="home-sem-arrow">Open</span>
+                            <span class="home-sem-count">${sem.subjects.length} Subjects</span>
                         </div>
                         <h3 class="home-sem-title">${escHtml(sem.title)}</h3>
                         <ul class="home-subject-list">
                             ${sem.subjects.map(subj => `<li>${escHtml(subj)}</li>`).join('')}
                         </ul>
+                        <div class="home-sem-footer">
+                            <span>Explore Resources</span>
+                            <span class="home-sem-arrow">→</span>
+                        </div>
                     </div>
                 `).join('')}
             </div>
@@ -456,12 +465,17 @@ function renderHomeView() {
 
     home.innerHTML = `
         <div class="home-hero">
-            <h1 class="home-title"><span class="home-title-ece">ECE</span><span class="home-title-vault">Vault</span></h1>
-            <p class="home-subtitle-links">Notes | Question Papers | Practical Files | Assignments</p>
-            <p class="home-tagline">--- Your ECE Resource Hub ---</p>
-            <button class="btn btn-primary home-cta-btn" onclick="switchMainTab('resources')">Get Resources</button>
+            <div class="home-hero-content">
+                <h1 class="home-title"><span class="home-title-ece">ECE</span><span class="home-title-vault">Vault</span></h1>
+                <p class="home-subtitle-links">Notes | Question Papers | Practical Files | Assignments</p>
+                <p class="home-tagline">--- Your ECE Resource Hub ---</p>
+                <div class="home-hero-actions">
+                    <button class="btn btn-primary home-cta-btn" onclick="switchMainTab('resources')">Get Resources</button>
+                    <button class="btn btn-ghost home-scroll-btn" onclick="scrollToSyllabus()">View Syllabus ↓</button>
+                </div>
+            </div>
         </div>
-        <div class="home-years-container">
+        <div class="home-years-container" id="homeSyllabus">
             ${groupsHtml}
         </div>
     `;
@@ -835,9 +849,70 @@ async function deleteFile(fileId, semId, subject) {
   }
 }
 
-// ── VIEW FILE ──────────────────────────────────────────
-function viewFile(fileId) {
-  window.open(`/api/view/${encodeURIComponent(fileId)}`, '_blank', 'noopener');
+// ── VIEW FILE (IN-APP VIEWER FOR PDF, IMAGES, MICROSOFT OFFICE DOCS) ──
+function isOfficeFile(name, mimeType) {
+  const n = (name || '').toLowerCase();
+  const m = (mimeType || '').toLowerCase();
+  return (
+    /\.(docx?|xlsx?|pptx?|rtf|odt|ods|odp)$/i.test(n) ||
+    m.includes('msword') ||
+    m.includes('officedocument') ||
+    m.includes('ms-excel') ||
+    m.includes('ms-powerpoint') ||
+    m.includes('opendocument')
+  );
+}
+
+function closeViewerModal() {
+  const body = document.getElementById('viewerBody');
+  if (body) body.innerHTML = '';
+  closeModal('viewerModal');
+}
+
+async function viewFile(fileId) {
+  const titleEl = document.getElementById('viewerModalTitle');
+  const bodyEl = document.getElementById('viewerBody');
+  const extLink = document.getElementById('viewerOpenExternal');
+  const dlBtn = document.getElementById('viewerDownloadBtn');
+
+  titleEl.textContent = 'Loading document...';
+  bodyEl.innerHTML = `
+    <div class="viewer-loading">
+      <div class="loading-spinner" style="width:32px;height:32px;border-width:3px;"></div>
+      <p>Preparing document preview...</p>
+    </div>`;
+  openModal('viewerModal');
+
+  try {
+    const data = await apiGet(`/api/view-url/${encodeURIComponent(fileId)}`);
+    const fileUrl = data.url;
+    const name = data.name || 'Document';
+    const mime = (data.mimeType || '').toLowerCase();
+
+    titleEl.textContent = name;
+    extLink.href = `/api/view/${encodeURIComponent(fileId)}`;
+    dlBtn.onclick = () => downloadFile(fileId, name);
+
+    if (isOfficeFile(name, mime)) {
+      const officeSrc = `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(fileUrl)}`;
+      bodyEl.innerHTML = `<iframe class="viewer-frame" src="${officeSrc}" title="${escAttr(name)}" allowfullscreen></iframe>`;
+    } else if (mime.startsWith('image/') || /\.(png|jpe?g|gif|webp|svg|bmp)$/i.test(name)) {
+      bodyEl.innerHTML = `<div class="viewer-media-wrap"><img class="viewer-image" src="${escAttr(fileUrl)}" alt="${escAttr(name)}" /></div>`;
+    } else if (mime.startsWith('video/') || /\.(mp4|webm|ogg|mov)$/i.test(name)) {
+      bodyEl.innerHTML = `<div class="viewer-media-wrap"><video class="viewer-video" src="${escAttr(fileUrl)}" controls autoplay></video></div>`;
+    } else if (mime.startsWith('audio/') || /\.(mp3|wav|ogg|m4a)$/i.test(name)) {
+      bodyEl.innerHTML = `<div class="viewer-media-wrap"><audio src="${escAttr(fileUrl)}" controls autoplay></audio></div>`;
+    } else {
+      bodyEl.innerHTML = `<iframe class="viewer-frame" src="${escAttr(fileUrl)}" title="${escAttr(name)}"></iframe>`;
+    }
+  } catch (e) {
+    console.error('Preview error:', e);
+    bodyEl.innerHTML = `
+      <div class="viewer-loading">
+        <p style="color:#ef4444;">Unable to load preview inside the app.</p>
+        <button class="btn btn-primary" onclick="window.open('/api/view/${encodeURIComponent(fileId)}','_blank','noopener')">Open in New Tab</button>
+      </div>`;
+  }
 }
 
 // ── DOWNLOAD FILE ─────────────────────────────────────
@@ -868,8 +943,10 @@ function refreshSemArea(semId) {
 function openModal(id)  { document.getElementById(id).classList.add('open');    }
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 document.addEventListener('click', e => {
-  if (e.target.classList.contains('modal-overlay'))
-    e.target.classList.remove('open');
+  if (e.target.classList.contains('modal-overlay')) {
+    if (e.target.id === 'viewerModal') closeViewerModal();
+    else e.target.classList.remove('open');
+  }
 });
 
 // ── XSS HELPERS ───────────────────────────────────────

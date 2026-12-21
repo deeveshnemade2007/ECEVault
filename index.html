@@ -31,7 +31,6 @@
             <div class="header-right">
 
                 <button class="nav-tab-btn active" onclick="switchMainTab('home')" id="navHomeBtn">Home</button>
-                <button class="nav-tab-btn" onclick="switchMainTab('resources')" id="navResourcesBtn">Get Resources</button>
 
                 <!-- Dark / Light Toggle -->
                 <button class="theme-toggle" onclick="toggleTheme()" id="themeToggle" aria-label="Toggle theme" title="Toggle dark/light mode">
@@ -175,6 +174,21 @@
                 <button class="btn btn-ghost" onclick="closeModal('uploadModal')">Cancel</button>
                 <button class="btn btn-primary" onclick="submitUpload()" id="uploadSubmitBtn">⬆ Upload Files</button>
             </div>
+        </div>
+    </div>
+
+    <!-- ===== DOCUMENT VIEWER MODAL ===== -->
+    <div class="modal-overlay" id="viewerModal">
+        <div class="modal viewer-modal" role="dialog" aria-labelledby="viewerModalTitle" aria-modal="true">
+            <div class="modal-header">
+                <div class="modal-title" id="viewerModalTitle">Document Viewer</div>
+                <div class="viewer-header-actions">
+                    <a id="viewerOpenExternal" href="#" target="_blank" rel="noopener" class="btn btn-ghost viewer-action-btn">Open Tab</a>
+                    <button id="viewerDownloadBtn" type="button" class="btn btn-primary viewer-action-btn">⬇ Download</button>
+                    <button class="modal-close" onclick="closeViewerModal()" aria-label="Close">✕</button>
+                </div>
+            </div>
+            <div class="viewer-body" id="viewerBody"></div>
         </div>
     </div>
 

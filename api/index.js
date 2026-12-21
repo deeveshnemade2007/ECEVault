@@ -345,6 +345,28 @@ async function handleApi(req, res) {
             return json(res, { success: true, id });
         }
 
+        // Return a short-lived signed URL JSON for in-app document/Office viewers.
+        const viewUrlMatch = route.match(/^\/api\/view-url\/([^/]+)$/);
+        if (viewUrlMatch && method === "GET") {
+            const id = decodeURIComponent(viewUrlMatch[1]);
+
+            const { data: file, error } = await db.from("files").select("*").eq("id", id).maybeSingle();
+            if (error) throw error;
+            if (!file) return json(res, { error: "File not found" }, 404);
+
+            const { data: signed, error: signError } = await db.storage
+                .from(BUCKET)
+                .createSignedUrl(file.storage_path, 600);
+
+            if (signError) throw signError;
+
+            return json(res, {
+                url: signed.signedUrl,
+                name: file.name,
+                mimeType: file.mime_type || "application/octet-stream"
+            });
+        }
+
         // View or download a file via short-lived signed URL (bypasses Vercel 4.5 MB limit).
         const fileActionMatch = route.match(/^\/api\/(view|download)\/([^/]+)$/);
         if (fileActionMatch && method === "GET") {
