@@ -465,7 +465,14 @@ function renderHomeView() {
 
     home.innerHTML = `
         <div class="home-hero">
+            <div class="home-side-cluster home-side-left" aria-hidden="true">
+                <div class="home-float-card">📝 Assignments</div>
+                <div class="home-float-card">📗 Lab Manuals</div>
+                <div class="home-float-card">📄 Question Papers</div>
+            </div>
+
             <div class="home-hero-content">
+                <div class="home-desktop-pill">ELECTRONICS &amp; COMPUTER ENGINEERING</div>
                 <h1 class="home-title"><span class="home-title-ece">ECE</span><span class="home-title-vault">Vault</span></h1>
                 <p class="home-subtitle-links">Notes | Question Papers | Practical Files | Assignments</p>
                 <p class="home-tagline">--- Your ECE Resource Hub ---</p>
@@ -473,6 +480,21 @@ function renderHomeView() {
                     <button class="btn btn-primary home-cta-btn" onclick="switchMainTab('resources')">Get Resources</button>
                     <button class="btn btn-ghost home-scroll-btn" onclick="scrollToSyllabus()">View Syllabus ↓</button>
                 </div>
+                <div class="home-desktop-stats">
+                    <div class="home-stat-item"><strong>3</strong><span>Academic Years</span></div>
+                    <div class="home-stat-divider"></div>
+                    <div class="home-stat-item"><strong>6</strong><span>Semesters (3–8)</span></div>
+                    <div class="home-stat-divider"></div>
+                    <div class="home-stat-item"><strong>${HOME_SEMESTERS.reduce((acc, s) => acc + s.subjects.length, 0)}</strong><span>Core &amp; Elective Subjects</span></div>
+                    <div class="home-stat-divider"></div>
+                    <div class="home-stat-item"><strong>PDF &amp; Office</strong><span>In-App Viewer</span></div>
+                </div>
+            </div>
+
+            <div class="home-side-cluster home-side-right" aria-hidden="true">
+                <div class="home-float-card">🗂️ Question Banks</div>
+                <div class="home-float-card">🚀 Projects</div>
+                <div class="home-float-card">🧠 Self Learning</div>
             </div>
         </div>
         <div class="home-years-container" id="homeSyllabus">

@@ -1749,12 +1749,111 @@ body.admin-mode.on-resources-tab .upload-fab {
     text-align: center;
     padding: 2rem 1rem 3rem;
     position: relative;
+    overflow: hidden;
+    background-image:
+        radial-gradient(circle at 50% 42%, rgba(0, 119, 255, 0.14) 0%, transparent 58%),
+        radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+    background-size: 100% 100%, 28px 28px;
 }
 
 .home-hero-content {
-    max-width: 820px;
+    max-width: 780px;
     width: 100%;
     margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.home-desktop-pill {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--accent-primary);
+    background: rgba(0, 119, 255, 0.1);
+    border: 1px solid rgba(0, 119, 255, 0.25);
+    padding: 6px 14px;
+    border-radius: 50px;
+    margin-bottom: 1.25rem;
+}
+
+.home-desktop-stats {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.6rem;
+    margin-top: 2.6rem;
+    padding: 1rem 1.8rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    backdrop-filter: blur(12px);
+}
+
+.home-stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.home-stat-item strong {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.home-stat-item span {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.home-stat-divider {
+    width: 1px;
+    height: 30px;
+    background: var(--border-color);
+}
+
+.home-side-cluster {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.home-side-left {
+    left: 2.5%;
+    align-items: flex-start;
+}
+
+.home-side-right {
+    right: 2.5%;
+    align-items: flex-end;
+}
+
+.home-float-card {
+    padding: 10px 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.14);
+    opacity: 0.85;
+}
+
+.home-side-left .home-float-card:nth-child(2) {
+    margin-left: 1.8rem;
+}
+
+.home-side-right .home-float-card:nth-child(2) {
+    margin-right: 1.8rem;
 }
 
 .home-title {
@@ -2044,6 +2143,88 @@ body.admin-mode.on-resources-tab .upload-fab {
     text-align: center;
 }
 
+/* =========================
+   YEAR-BASED RESOURCE THEMES
+========================= */
+
+/* Second Year — Blue */
+#yearbtn-y2.active {
+    background: linear-gradient(135deg, #0077ff, #0055cc);
+    box-shadow: 0 4px 20px rgba(0, 119, 255, 0.35);
+}
+
+/* Third Year — Violet */
+#yearbtn-y3.active {
+    background: linear-gradient(135deg, #7c3aed, #5b21b6);
+    box-shadow: 0 4px 20px rgba(124, 58, 237, 0.35);
+}
+
+#yearpanel-y3 .sem-tab-btn.active {
+    background: rgba(124, 58, 237, 0.14);
+    color: #8b5cf6;
+    border-color: rgba(124, 58, 237, 0.38);
+}
+
+#yearpanel-y3 .subject-tab-btn.active {
+    color: #8b5cf6;
+    border-color: rgba(124, 58, 237, 0.45);
+    background: rgba(124, 58, 237, 0.1);
+}
+
+#yearpanel-y3 .subject-tab-btn .file-count {
+    background: rgba(124, 58, 237, 0.2);
+    color: #8b5cf6;
+}
+
+#yearpanel-y3 .stat-chip strong,
+#yearpanel-y3 .sem-tab-btn span {
+    color: #8b5cf6 !important;
+}
+
+#yearpanel-y3 .file-card:hover,
+#yearpanel-y3 .search-input:focus {
+    border-color: rgba(124, 58, 237, 0.45);
+}
+
+/* Fourth Year — Emerald */
+#yearbtn-y4.active {
+    background: linear-gradient(135deg, #10b981, #059669);
+    box-shadow: 0 4px 20px rgba(16, 185, 129, 0.35);
+}
+
+#yearpanel-y4 .sem-tab-btn.active {
+    background: rgba(16, 185, 129, 0.14);
+    color: #10b981;
+    border-color: rgba(16, 185, 129, 0.38);
+}
+
+#yearpanel-y4 .subject-tab-btn.active {
+    color: #10b981;
+    border-color: rgba(16, 185, 129, 0.45);
+    background: rgba(16, 185, 129, 0.1);
+}
+
+#yearpanel-y4 .subject-tab-btn .file-count {
+    background: rgba(16, 185, 129, 0.2);
+    color: #10b981;
+}
+
+#yearpanel-y4 .stat-chip strong,
+#yearpanel-y4 .sem-tab-btn span {
+    color: #10b981 !important;
+}
+
+#yearpanel-y4 .file-card:hover,
+#yearpanel-y4 .search-input:focus {
+    border-color: rgba(16, 185, 129, 0.45);
+}
+
+@media (max-width: 1180px) {
+    .home-side-cluster {
+        display: none;
+    }
+}
+
 @media (max-width: 1024px) {
     .home-semesters-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2065,6 +2246,12 @@ body.admin-mode.on-resources-tab .upload-fab {
     .home-hero {
         min-height: calc(100svh - 90px);
         padding: 1.5rem 0.5rem 2rem;
+        background-image: none;
+    }
+    .home-desktop-pill,
+    .home-desktop-stats,
+    .home-side-cluster {
+        display: none;
     }
     .home-semesters-grid {
         grid-template-columns: 1fr;
