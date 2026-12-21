@@ -456,7 +456,7 @@ function renderHomeView() {
 
     home.innerHTML = `
         <div class="home-hero">
-            <h1 class="home-title">ECEVault</h1>
+            <h1 class="home-title"><span class="home-title-ece">ECE</span><span class="home-title-vault">Vault</span></h1>
             <p class="home-subtitle-links">Notes | Question Papers | Practical Files | Assignments</p>
             <p class="home-tagline">--- Your ECE Resource Hub ---</p>
             <button class="btn btn-primary home-cta-btn" onclick="switchMainTab('resources')">Get Resources</button>
