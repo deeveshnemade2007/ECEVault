@@ -2245,11 +2245,26 @@ body.admin-mode.on-resources-tab .upload-fab {
     }
     .home-hero {
         min-height: calc(100svh - 90px);
-        padding: 1.5rem 0.5rem 2rem;
-        background-image: none;
+        padding: 1.5rem 0.75rem 2rem;
     }
-    .home-desktop-pill,
-    .home-desktop-stats,
+    .home-desktop-pill {
+        font-size: 0.64rem;
+        letter-spacing: 0.1em;
+        padding: 5px 12px;
+        margin-bottom: 1rem;
+    }
+    .home-desktop-stats {
+        gap: 0.9rem;
+        padding: 0.85rem 1rem;
+        margin-top: 1.8rem;
+        flex-wrap: wrap;
+    }
+    .home-stat-item strong {
+        font-size: 1rem;
+    }
+    .home-stat-item span {
+        font-size: 0.68rem;
+    }
     .home-side-cluster {
         display: none;
     }

@@ -485,9 +485,7 @@ function renderHomeView() {
                     <div class="home-stat-divider"></div>
                     <div class="home-stat-item"><strong>6</strong><span>Semesters (3–8)</span></div>
                     <div class="home-stat-divider"></div>
-                    <div class="home-stat-item"><strong>${HOME_SEMESTERS.reduce((acc, s) => acc + s.subjects.length, 0)}</strong><span>Core &amp; Elective Subjects</span></div>
-                    <div class="home-stat-divider"></div>
-                    <div class="home-stat-item"><strong>PDF &amp; Office</strong><span>In-App Viewer</span></div>
+                    <div class="home-stat-item"><strong>${HOME_SEMESTERS.reduce((acc, s) => acc + s.subjects.length, 0)}</strong><span>Subjects</span></div>
                 </div>
             </div>
 
