@@ -146,13 +146,14 @@ body::after {
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--border-color);
-    padding: 0 2rem;
+    padding: 0 0.75rem;
     transition: background .35s ease, border-color .25s;
 }
 
 .header-inner {
-    max-width: 1400px;
-    margin: 0 auto;
+    width: 100%;
+    max-width: none;
+    margin: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1778,12 +1779,14 @@ body.admin-mode.on-resources-tab .upload-fab {
 }
 
 .home-desktop-stats {
-    display: flex;
+    display: inline-flex;
+    width: fit-content;
+    max-width: 100%;
     align-items: center;
     justify-content: center;
     gap: 1.6rem;
-    margin-top: 2.6rem;
-    padding: 1rem 1.8rem;
+    margin: 2.6rem auto 0;
+    padding: 1rem 2rem;
     background: var(--bg-card);
     border: 1px solid var(--border-color);
     border-radius: 16px;
