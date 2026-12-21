@@ -30,13 +30,107 @@ const YEARS = [{
 ];
 
 const CATEGORIES = [
-    { id: 'Assignment', icon: '📝', label: 'Assignments' },
-    { id: 'Manual', icon: '📗', label: 'Manuals' },
-    { id: 'Self Learning', icon: '🧠', label: 'Self Learning' },
-    { id: 'Question Paper', icon: '📄', label: 'Question Papers' },
-    { id: 'Question Bank', icon: '🗂️', label: 'Question Bank' },
-    { id: 'Project', icon: '🚀', label: 'Projects' },
-    { id: 'Other', icon: '📦', label: 'Other' },
+    { id: 'Assignment', icon: 'AS', label: 'Assignments' },
+    { id: 'Manual', icon: 'MN', label: 'Manuals' },
+    { id: 'Self Learning', icon: 'SL', label: 'Self Learning' },
+    { id: 'Question Paper', icon: 'QP', label: 'Question Papers' },
+    { id: 'Question Bank', icon: 'QB', label: 'Question Bank' },
+    { id: 'Project', icon: 'PR', label: 'Projects' },
+    { id: 'Other', icon: 'OT', label: 'Other' },
+];
+
+const HOME_SEMESTERS = [
+    {
+        yearId: 'y2',
+        yearLabel: 'SECOND YEAR',
+        semId: 'sem3',
+        title: 'Semester 3',
+        subjects: [
+            'Signals and Systems',
+            'Data Structures and Algorithms',
+            'Semiconductor Devices and Circuits',
+            'Fundamentals of Data Science',
+            'Open Elective Course-I',
+            'Value Education Course-I',
+            'Vocational and Skill Enhancement Course-I',
+            'Principles of Management and Entrepreneurship'
+        ]
+    },
+    {
+        yearId: 'y2',
+        yearLabel: 'SECOND YEAR',
+        semId: 'sem4',
+        title: 'Semester 4',
+        subjects: [
+            'Design and Analysis of Algorithms',
+            'Object-Oriented Programming Using JAVA',
+            'Digital Electronics and Microcontrollers',
+            'Fundamentals of Artificial Intelligence',
+            'Open Elective Course-II',
+            'Value Education Course-II',
+            'Community Engagement Project',
+            'Entrepreneurship Skills Development',
+            'Modern Indian Languages (Marathi)'
+        ]
+    },
+    {
+        yearId: 'y3',
+        yearLabel: 'THIRD YEAR',
+        semId: 'sem5',
+        title: 'Semester 5',
+        subjects: [
+            'Network Architecture and Protocols',
+            'Analog CMOS Circuits',
+            'Database Management Systems and Applications',
+            'Programme Elective Course-I',
+            'Industrial IoT',
+            'Open Elective Course-II',
+            'Research Methodology-I'
+        ]
+    },
+    {
+        yearId: 'y3',
+        yearLabel: 'THIRD YEAR',
+        semId: 'sem6',
+        title: 'Semester 6',
+        subjects: [
+            'Digital CMOS Circuits Design',
+            'Industrial Data Analytics',
+            'Industrial Electronics',
+            'Programme Elective Course-II',
+            'Programme Elective Course-III',
+            'Embedded Systems',
+            'Vocational and Skill Enhancement Course-II',
+            'Internship'
+        ]
+    },
+    {
+        yearId: 'y4',
+        yearLabel: 'FOURTH YEAR',
+        semId: 'sem7',
+        title: 'Semester 7',
+        subjects: [
+            'System on Chip (SoC)',
+            'Edge AI Systems',
+            'Programme Elective Course-IV',
+            'Internship',
+            'Project Stage-I'
+        ]
+    },
+    {
+        yearId: 'y4',
+        yearLabel: 'FOURTH YEAR',
+        semId: 'sem8',
+        title: 'Semester 8',
+        subjects: [
+            'Semiconductor Device Modeling',
+            'Programme Elective Course-V',
+            'Energy Management Systems and SCADA',
+            'Internship',
+            'Research Methodology-II',
+            'Project Stage-II'
+        ]
+    }
 ];
 
 // ── app state (loaded from server) ────────────────────
@@ -45,6 +139,7 @@ let isAdmin = false;
 let state = {
     subjects: {}, // { semId: string[] }
     files: [], // file metadata array
+    activeMainTab: 'home',
     activeYear: YEARS[0].id,
     activeSem: {},
     activeSubject: {},
@@ -121,11 +216,11 @@ function applyTheme(theme) {
     const btn = document.getElementById('themeToggle');
     const logo = document.getElementById('brandLogo');
     if (theme === 'dark') {
-        btn.textContent = '🌙';
+        btn.textContent = 'Light';
         btn.title = 'Switch to Light Mode';
         if (logo) logo.src = 'logo-dark.png';
     } else {
-        btn.textContent = '☀️';
+        btn.textContent = 'Dark';
         btn.title = 'Switch to Dark Mode';
         if (logo) logo.src = 'logo.png';
     }
@@ -173,7 +268,7 @@ async function submitPassword() {
         input.value = '';
         error.classList.remove('show');
 
-        toast('Welcome back, Admin! 👋', 'success');
+        toast('Welcome back, Admin.', 'success');
         renderApp();
 
     } catch (e) {
@@ -210,10 +305,10 @@ function togglePwVisibility() {
 
     if (input.type === 'password') {
         input.type = 'text';
-        button.textContent = '🙈';
+        button.textContent = 'Hide';
     } else {
         input.type = 'password';
-        button.textContent = '👁';
+        button.textContent = 'Show';
     }
 }
 
@@ -234,18 +329,18 @@ function formatDate(iso) {
 }
 
 function getFileEmoji(str) {
-    if (!str) return '📄';
+    if (!str) return 'FILE';
     const t = str.toLowerCase();
-    if (t.includes('pdf')) return '📕';
-    if (t.includes('word') || t.includes('.doc')) return '📘';
-    if (t.includes('excel') || t.includes('.xls') || t.includes('csv')) return '📗';
-    if (t.includes('ppt')) return '📙';
-    if (t.match(/image|png|jpe?g|gif|svg|webp/)) return '🖼️';
-    if (t.match(/zip|rar|7z/)) return '🗜️';
-    if (t.includes('txt')) return '📃';
-    if (t.match(/video|mp4|mkv|avi/)) return '🎬';
-    if (t.match(/audio|mp3|wav/)) return '🎵';
-    return '📄';
+    if (t.includes('pdf')) return 'PDF';
+    if (t.includes('word') || t.includes('.doc')) return 'DOC';
+    if (t.includes('excel') || t.includes('.xls') || t.includes('csv')) return 'XLS';
+    if (t.includes('ppt')) return 'PPT';
+    if (t.match(/image|png|jpe?g|gif|svg|webp/)) return 'IMG';
+    if (t.match(/zip|rar|7z/)) return 'ZIP';
+    if (t.includes('txt')) return 'TXT';
+    if (t.match(/video|mp4|mkv|avi/)) return 'VID';
+    if (t.match(/audio|mp3|wav/)) return 'AUD';
+    return 'FILE';
 }
 
 function getCatClass(cat) {
@@ -266,8 +361,8 @@ function toast(msg, type = 'success') {
     const c = document.getElementById('toastContainer');
     const t = document.createElement('div');
     t.className = `toast ${type}`;
-    const icons = { success: '✅', error: '❌', info: 'ℹ️', warning: '⚠️' };
-    t.innerHTML = `<span class="toast-icon">${icons[type]||'ℹ️'}</span><span>${msg}</span>`;
+    const icons = { success: 'OK', error: 'ERR', info: 'INFO', warning: 'WARN' };
+    t.innerHTML = `<span class="toast-icon">${icons[type]||'INFO'}</span><span>${msg}</span>`;
     c.appendChild(t);
     requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add('show')));
     setTimeout(() => {
@@ -298,8 +393,72 @@ function confirmDialog(title, msg) {
     });
 }
 
+// ── MAIN VIEW NAVIGATION (HOME vs GET RESOURCES) ──────
+function switchMainTab(tab) {
+    state.activeMainTab = tab;
+    const homeView = document.getElementById('homeView');
+    const resourcesView = document.getElementById('resourcesView');
+    const homeBtn = document.getElementById('navHomeBtn');
+    const resourcesBtn = document.getElementById('navResourcesBtn');
+
+    if (tab === 'home') {
+        homeView.classList.add('active');
+        resourcesView.classList.remove('active');
+        homeBtn.classList.add('active');
+        resourcesBtn.classList.remove('active');
+        document.body.classList.remove('on-resources-tab');
+    } else {
+        homeView.classList.remove('active');
+        resourcesView.classList.add('active');
+        homeBtn.classList.remove('active');
+        resourcesBtn.classList.add('active');
+        document.body.classList.add('on-resources-tab');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openSemesterFromHome(yearId, semId) {
+    state.activeYear = yearId;
+    state.activeSem[yearId] = semId;
+    renderYearTabs();
+    switchMainTab('resources');
+}
+
+function renderHomeView() {
+    const home = document.getElementById('homeView');
+    if (!home) return;
+
+    const cardsHtml = HOME_SEMESTERS.map(sem => `
+        <div class="home-sem-card" onclick="openSemesterFromHome('${sem.yearId}','${sem.semId}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSemesterFromHome('${sem.yearId}','${sem.semId}');}">
+            <div class="home-sem-card-header">
+                <span class="home-year-badge">${escHtml(sem.yearLabel)}</span>
+                <span class="home-sem-arrow">Open</span>
+            </div>
+            <h2 class="home-sem-title">${escHtml(sem.title)}</h2>
+            <ul class="home-subject-list">
+                ${sem.subjects.map(subj => `<li>${escHtml(subj)}</li>`).join('')}
+            </ul>
+        </div>
+    `).join('');
+
+    home.innerHTML = `
+        <div class="home-hero">
+            <h1 class="home-title">ECEVault</h1>
+            <p class="home-subtitle-links">Notes | Question Papers | Practical Files | Assignments</p>
+            <p class="home-tagline">--- Your ECE Resource Hub ---</p>
+            <button class="btn btn-primary home-cta-btn" onclick="switchMainTab('resources')">Get Resources</button>
+        </div>
+        <div class="home-semesters-grid">
+            ${cardsHtml}
+        </div>
+    `;
+}
+
 // ── RENDER ────────────────────────────────────────────
-function renderApp() { renderYearTabs(); }
+function renderApp() {
+    renderHomeView();
+    renderYearTabs();
+}
 
 function renderYearTabs() {
     const nav = document.getElementById('yearTabsNav');
@@ -370,17 +529,17 @@ function renderSubjectArea(semId) {
         <span class="file-count">${cnt}</span>
       </button>
       <button class="subject-delete-btn" title="Delete subject"
-        onclick="deleteSubject('${semId}','${escAttr(subj)}')">✕</button>
+        onclick="deleteSubject('${semId}','${escAttr(subj)}')">×</button>
     </div>`;
   });
 
   html += `<button class="add-subject-btn" onclick="openAddSubjectModal('${semId}')">
-    <span>＋</span> Add Subject
+    <span>+</span> Add Subject
   </button></div>`;
 
   if (subjects.length === 0) {
     html += `<div class="no-subject-state">
-      <div class="icon">📚</div>
+      <div class="icon">EMPTY</div>
       <h3>No subjects yet</h3>
       <p>${isAdmin ? 'Click "Add Subject" above to get started.' : 'No subjects have been added yet.'}</p>
     </div>`;
@@ -400,11 +559,11 @@ function renderSubjectPanel(semId, subject) {
   const files = getFiles(semId, subject);
   return `
     <div class="sem-stats">
-      <div class="stat-chip">📁 <strong>${files.length}</strong> file${files.length!==1?'s':''}</div>
-      <div class="stat-chip">📚 <strong>${escHtml(subject)}</strong></div>
+      <div class="stat-chip"><strong>${files.length}</strong> file${files.length!==1?'s':''}</div>
+      <div class="stat-chip"><strong>${escHtml(subject)}</strong></div>
     </div>
     <div class="search-wrapper">
-      <span class="search-icon">🔍</span>
+      <span class="search-icon">Search</span>
       <input type="text" class="search-input"
         placeholder="Search files in ${escHtml(subject)}..."
         oninput="searchFiles(this,'${semId}','${escAttr(subject)}')" />
@@ -431,7 +590,7 @@ function renderCategoryBlocks(semId, subject, files, q='') {
         </div>
         <div class="category-meta">
           <span class="cat-count">${catFiles.length} file${catFiles.length!==1?'s':''}</span>
-          <span class="cat-toggle">▼</span>
+          <span class="cat-toggle">▾</span>
         </div>
       </div>
       <div class="category-body">`;
@@ -439,7 +598,7 @@ function renderCategoryBlocks(semId, subject, files, q='') {
       html += `<div class="empty-state">
         <div class="empty-icon">${cat.icon}</div>
         <h4>No ${cat.label} yet</h4>
-        <p>${isAdmin?'Upload files using the ＋ button.':'Nothing uploaded here yet.'}</p>
+        <p>${isAdmin?'Upload files using the + button.':'Nothing uploaded here yet.'}</p>
       </div>`;
     } else {
       html += `<div class="files-grid">`;
@@ -470,20 +629,20 @@ function renderFileCard(f, semId, subject) {
     ${f.desc ? `<div style="font-size:.78rem;color:var(--text-muted);line-height:1.5;">${escHtml(f.desc)}</div>` : ''}
 
     <div style="font-size:.72rem;color:var(--text-muted);">
-      📅 ${formatDate(f.date)}
+      ${formatDate(f.date)}
     </div>
 
    <div class="file-actions">
   <button class="btn-download" onclick="viewFile('${f.id}')">
-    👁 View
+    View
   </button>
 
   <button class="btn-download" onclick="downloadFile('${f.id}','${escAttr(f.name)}')">
-    ⬇ Download
+    Download
   </button>
 
   <button class="btn-admin-action delete" title="Delete"
-    onclick="deleteFile('${f.id}','${semId}','${escAttr(subject)}')">🗑</button>
+    onclick="deleteFile('${f.id}','${semId}','${escAttr(subject)}')">Delete</button>
 </div>
   </div>`;
 }
@@ -641,9 +800,9 @@ async function submitUpload() {
 
   setTimeout(() => {
     closeModal('uploadModal');
-    if (uploaded > 0) toast(`${uploaded} file(s) saved permanently to server! 🎉`);
+    if (uploaded > 0) toast(`${uploaded} file(s) saved permanently to server.`);
     btn.disabled  = false;
-    btn.innerHTML = '⬆ Upload Files';
+    btn.innerHTML = 'Upload Files';
     state.activeSubject[semId] = subject;
     refreshSemArea(semId);
   }, 600);
@@ -734,6 +893,7 @@ async function init() {
   // Apply saved theme
   const savedTheme = localStorage.getItem('ecevault_theme') || 'dark';
   applyTheme(savedTheme);
+  renderHomeView();
 
   // Show loading state
   document.getElementById('yearPanels').innerHTML =
@@ -748,8 +908,7 @@ async function init() {
     console.error('Failed to load data:', e);
     document.getElementById('yearPanels').innerHTML =
       `<div style="text-align:center;padding:4rem;color:#ef4444;">
-         <div style="font-size:2rem;margin-bottom:.5rem;">⚠️</div>
-         <p>Could not connect to server. Make sure <strong>node server.js</strong> is running.</p>
+         <p>Could not connect to server. Please try again later.</p>
        </div>`;
     return;
   }
@@ -790,7 +949,7 @@ window.addEventListener('appinstalled', () => {
   deferredInstallPrompt = null;
   const btn = document.getElementById('installPwaBtn');
   if (btn) btn.style.display = 'none';
-  toast('ECEVault installed! 🎉');
+  toast('ECEVault installed.');
 });
 
 async function installPwa() {

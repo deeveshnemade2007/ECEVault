@@ -24,15 +24,18 @@
         <div class="header-inner">
 
             <!-- Logo Image -->
-            <a class="brand" href="#" aria-label="ECEVault Home">
+            <a class="brand" href="#" onclick="switchMainTab('home'); return false;" aria-label="ECEVault Home">
                 <img src="logo.png" alt="ECEVault Logo" class="brand-logo" id="brandLogo" />
             </a>
 
             <div class="header-right">
 
+                <button class="nav-tab-btn active" onclick="switchMainTab('home')" id="navHomeBtn">Home</button>
+                <button class="nav-tab-btn" onclick="switchMainTab('resources')" id="navResourcesBtn">Get Resources</button>
+
                 <!-- Dark / Light Toggle -->
                 <button class="theme-toggle" onclick="toggleTheme()" id="themeToggle" aria-label="Toggle theme" title="Toggle dark/light mode">
-          🌙
+          Light
         </button>
 
                 <!-- Admin Badge -->
@@ -42,22 +45,22 @@
 
                 <!-- Logout -->
                 <button class="admin-logout-btn" onclick="logoutAdmin()" id="logoutBtn">
-          🔓 Logout
+          Logout
         </button>
 
                 <!-- Admin Login -->
                 <button class="admin-login-btn" onclick="openModal('pwModal')" id="loginBtn">
-          🔒 Admin
+          Admin
         </button>
 
                 <!-- Install PWA -->
                 <button class="about-btn" id="installPwaBtn" onclick="installPwa()" style="display:none;">
-          📲 Install
+          Install
         </button>
 
                 <!-- About Page -->
                 <a href="about.html" class="about-btn">
-          ℹ️ About
+          About
                  </a>
 
             </div>
@@ -66,33 +69,37 @@
 
     <!-- ===== MAIN ===== -->
     <main class="main-container">
-        <div class="year-tabs-wrapper">
-            <div class="tabs-nav" id="yearTabsNav"></div>
-        </div>
-        <div id="yearPanels"></div>
+        <section id="homeView" class="home-view active"></section>
+
+        <section id="resourcesView" class="resources-view">
+            <div class="year-tabs-wrapper">
+                <div class="tabs-nav" id="yearTabsNav"></div>
+            </div>
+            <div id="yearPanels"></div>
+        </section>
     </main>
 
     <!-- ===== UPLOAD FAB ===== -->
     <button class="upload-fab" onclick="openUploadModal()" id="uploadFab">
-    ＋ Upload Files
+    + Upload Files
   </button>
 
     <!-- ===== PASSWORD MODAL ===== -->
     <div class="modal-overlay" id="pwModal">
         <div class="modal pw-modal" role="dialog" aria-labelledby="pwTitle" aria-modal="true">
             <div class="modal-body" style="padding:2rem;">
-                <div class="pw-icon-wrapper">🔐</div>
+                <div class="pw-icon-wrapper">ADMIN</div>
                 <h2 class="pw-heading" id="pwTitle">Admin Access</h2>
                 <p class="pw-subheading">Enter your password to unlock admin controls</p>
 
                 <div class="pw-input-wrapper" id="pwInputWrapper">
                     <input type="password" id="pwInput" class="pw-input" placeholder="Enter password" onkeydown="if(event.key==='Enter') submitPassword()" autocomplete="current-password" />
-                    <button class="pw-toggle" onclick="togglePwVisibility()" id="pwToggle" type="button" aria-label="Toggle password visibility">👁</button>
+                    <button class="pw-toggle" onclick="togglePwVisibility()" id="pwToggle" type="button" aria-label="Toggle password visibility">Show</button>
                 </div>
-                <div class="pw-error" id="pwError">❌ Incorrect password. Please try again.</div>
+                <div class="pw-error" id="pwError">Incorrect password. Please try again.</div>
 
                 <div style="margin-top:1.5rem;display:flex;flex-direction:column;gap:10px;">
-                    <button class="btn btn-primary btn-full" onclick="submitPassword()">🔓 Unlock Admin Mode</button>
+                    <button class="btn btn-primary btn-full" onclick="submitPassword()">Unlock Admin Mode</button>
                     <button class="btn btn-ghost btn-full" onclick="closeModal('pwModal')">Cancel</button>
                 </div>
             </div>
@@ -103,8 +110,8 @@
     <div class="modal-overlay" id="addSubjectModal">
         <div class="modal" role="dialog" aria-labelledby="addSubjectTitle" aria-modal="true">
             <div class="modal-header">
-                <div class="modal-title" id="addSubjectTitle"><span>📚</span> Add New Subject</div>
-                <button class="modal-close" onclick="closeModal('addSubjectModal')" aria-label="Close">✕</button>
+                <div class="modal-title" id="addSubjectTitle">Add New Subject</div>
+                <button class="modal-close" onclick="closeModal('addSubjectModal')" aria-label="Close">×</button>
             </div>
             <div class="modal-body">
                 <div class="form-group">
@@ -114,7 +121,7 @@
             </div>
             <div class="modal-footer">
                 <button class="btn btn-ghost" onclick="closeModal('addSubjectModal')">Cancel</button>
-                <button class="btn btn-primary" onclick="submitAddSubject()">✓ Add Subject</button>
+                <button class="btn btn-primary" onclick="submitAddSubject()">Add Subject</button>
             </div>
         </div>
     </div>
@@ -123,8 +130,8 @@
     <div class="modal-overlay" id="uploadModal">
         <div class="modal" role="dialog" aria-labelledby="uploadModalTitle" aria-modal="true">
             <div class="modal-header">
-                <div class="modal-title" id="uploadModalTitle"><span>⬆</span> Upload Files</div>
-                <button class="modal-close" onclick="closeModal('uploadModal')" aria-label="Close">✕</button>
+                <div class="modal-title" id="uploadModalTitle">Upload Files</div>
+                <button class="modal-close" onclick="closeModal('uploadModal')" aria-label="Close">×</button>
             </div>
             <div class="modal-body">
                 <div class="form-group">
@@ -134,13 +141,13 @@
                 <div class="form-group">
                     <label class="form-label" for="uploadCategorySelect">File Type / Category</label>
                     <select id="uploadCategorySelect" class="form-select">
-            <option value="Assignment">📝 Assignment</option>
-            <option value="Manual">📗 Manual</option>
-            <option value="Self Learning">🧠 Self Learning</option>
-            <option value="Question Paper">📄 Question Paper</option>
-            <option value="Question Bank">🗂️ Question Bank</option>
-            <option value="Project">🚀 Project</option>
-            <option value="Other">📦 Other</option>
+            <option value="Assignment">Assignment</option>
+            <option value="Manual">Manual</option>
+            <option value="Self Learning">Self Learning</option>
+            <option value="Question Paper">Question Paper</option>
+            <option value="Question Bank">Question Bank</option>
+            <option value="Project">Project</option>
+            <option value="Other">Other</option>
           </select>
                 </div>
                 <div class="form-group">
@@ -151,7 +158,7 @@
                     <label class="form-label">Select Files</label>
                     <div class="file-dropzone" id="fileDropzone">
                         <input type="file" id="fileInput" multiple accept="*/*" onchange="handleFilesDrop(this)" />
-                        <div class="dropzone-icon">📂</div>
+                        <div class="dropzone-icon">+</div>
                         <div class="dropzone-text"><strong>Click to browse</strong> or drag & drop files here</div>
                         <div class="dropzone-hint">PDF, Images, Word, Excel, PPT and all other formats supported</div>
                     </div>
@@ -166,7 +173,7 @@
             </div>
             <div class="modal-footer">
                 <button class="btn btn-ghost" onclick="closeModal('uploadModal')">Cancel</button>
-                <button class="btn btn-primary" onclick="submitUpload()" id="uploadSubmitBtn">⬆ Upload Files</button>
+                <button class="btn btn-primary" onclick="submitUpload()" id="uploadSubmitBtn">Upload Files</button>
             </div>
         </div>
     </div>
@@ -174,7 +181,7 @@
     <!-- ===== CONFIRM DIALOG ===== -->
     <div class="confirm-overlay" id="confirmOverlay">
         <div class="confirm-box">
-            <div class="confirm-icon">⚠️</div>
+            <div class="confirm-icon">!</div>
             <div class="confirm-title" id="confirmTitle">Are you sure?</div>
             <div class="confirm-msg" id="confirmMsg">This action cannot be undone.</div>
             <div class="confirm-actions">
