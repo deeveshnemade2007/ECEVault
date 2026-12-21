@@ -192,16 +192,14 @@ body::after {
 /* Theme Toggle */
 
 .theme-toggle {
-    height: 38px;
-    padding: 0 14px;
+    width: 40px;
+    height: 40px;
     border: 1px solid var(--border-color);
     background: var(--bg-card);
     color: var(--text-secondary);
-    border-radius: 50px;
+    border-radius: 50%;
     cursor: pointer;
-    font-size: .8rem;
-    font-weight: 600;
-    font-family: 'Inter', sans-serif;
+    font-size: 1.05rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -212,7 +210,7 @@ body::after {
 .theme-toggle:hover {
     border-color: var(--border-hover);
     background: var(--bg-card-hover);
-    color: var(--text-primary);
+    transform: rotate(20deg) scale(1.08);
 }
 
 
@@ -1528,17 +1526,14 @@ body.admin-mode.on-resources-tab .upload-fab {
     top: 50%;
     transform: translateY(-50%);
     color: var(--text-muted);
-    font-size: .72rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: .04em;
+    font-size: .9rem;
     pointer-events: none;
 }
 
 .search-input {
     width: 100%;
     max-width: 380px;
-    padding: 9px 14px 9px 68px;
+    padding: 9px 14px 9px 36px;
     background: var(--bg-card);
     border: 1px solid var(--border-color);
     border-radius: 8px;
@@ -1780,12 +1775,33 @@ body.admin-mode.on-resources-tab .upload-fab {
     border-radius: 50px;
 }
 
+.home-years-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding-bottom: 2.5rem;
+}
+
+.home-year-section {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 1.4rem;
+}
+
+.home-year-heading {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 1rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
 .home-semesters-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem;
-    margin-top: 1rem;
-    padding-bottom: 2.5rem;
 }
 
 .home-sem-card {
