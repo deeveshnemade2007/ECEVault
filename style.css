@@ -2432,11 +2432,15 @@ body.admin-mode.on-resources-tab .upload-fab {
     .header-inner {
         height: 56px;
         min-height: 56px;
+        flex-direction: row;
         flex-wrap: nowrap;
+        justify-content: space-between;
         gap: 6px;
         padding: 0;
     }
     .brand {
+        order: 2;
+        margin-left: auto;
         padding: 2px 6px;
         border-radius: 8px;
         flex-shrink: 0;
@@ -2445,7 +2449,7 @@ body.admin-mode.on-resources-tab .upload-fab {
         height: 30px;
     }
     .header-right {
-        order: -1;
+        order: 1;
         flex-wrap: nowrap;
         gap: 4px;
         overflow-x: auto;
