@@ -140,6 +140,7 @@ let state = {
     subjects: {}, // { semId: string[] }
     files: [], // file metadata array
     activeMainTab: 'home',
+    resourceStep: 'years', // 'years' | 'semesters' | 'files'
     activeYear: YEARS[0].id,
     activeSem: {},
     activeSubject: {},
@@ -394,7 +395,7 @@ function confirmDialog(title, msg) {
 }
 
 // ── MAIN VIEW NAVIGATION (HOME vs GET RESOURCES) ──────
-function switchMainTab(tab) {
+function switchMainTab(tab, keepStep = false) {
     state.activeMainTab = tab;
     const homeView = document.getElementById('homeView');
     const resourcesView = document.getElementById('resourcesView');
@@ -406,10 +407,14 @@ function switchMainTab(tab) {
         if (homeBtn) homeBtn.classList.add('active');
         document.body.classList.remove('on-resources-tab');
     } else {
+        if (!keepStep) {
+            state.resourceStep = 'years';
+        }
         homeView.classList.remove('active');
         resourcesView.classList.add('active');
         if (homeBtn) homeBtn.classList.remove('active');
         document.body.classList.add('on-resources-tab');
+        renderYearTabs();
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -417,8 +422,35 @@ function switchMainTab(tab) {
 function openSemesterFromHome(yearId, semId) {
     state.activeYear = yearId;
     state.activeSem[yearId] = semId;
+    state.resourceStep = 'files';
+    switchMainTab('resources', true);
+}
+
+function selectResourceYear(yearId) {
+    state.activeYear = yearId;
+    state.resourceStep = 'semesters';
     renderYearTabs();
-    switchMainTab('resources');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function selectResourceSem(yearId, semId) {
+    state.activeYear = yearId;
+    state.activeSem[yearId] = semId;
+    state.resourceStep = 'files';
+    renderYearTabs();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function backToResourceYears() {
+    state.resourceStep = 'years';
+    renderYearTabs();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function backToResourceSemesters() {
+    state.resourceStep = 'semesters';
+    renderYearTabs();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function scrollToSyllabus() {
@@ -510,7 +542,73 @@ function renderApp() {
 function renderYearTabs() {
     const nav = document.getElementById('yearTabsNav');
     const panels = document.getElementById('yearPanels');
+    const navWrapper = nav ? nav.parentElement : null;
     nav.innerHTML = panels.innerHTML = '';
+
+    if (state.resourceStep === 'years') {
+        if (navWrapper) navWrapper.style.display = 'none';
+        const cards = YEARS.map(year => {
+            const totalFiles = year.semesters.reduce((sum, s) => sum + getFilesInSem(s.id).length, 0);
+            const semNames = year.semesters.map(s => s.label).join(' & ');
+            return `
+                <div class="res-picker-card res-picker-${year.id}" onclick="selectResourceYear('${year.id}')" role="button" tabindex="0">
+                    <div class="res-picker-badge">${escHtml(semNames)}</div>
+                    <h2 class="res-picker-title">${escHtml(year.label)}</h2>
+                    <p class="res-picker-meta">${totalFiles} file${totalFiles !== 1 ? 's' : ''} available</p>
+                    <span class="res-picker-cta">Choose Semester →</span>
+                </div>
+            `;
+        }).join('');
+
+        panels.innerHTML = `
+            <div class="res-picker-wrap">
+                <div class="res-picker-header">
+                    <h2 class="res-picker-heading">Select Academic Year</h2>
+                    <p class="res-picker-sub">Choose your year to browse semesters and study materials</p>
+                </div>
+                <div class="res-years-grid">${cards}</div>
+            </div>
+        `;
+        return;
+    }
+
+    if (state.resourceStep === 'semesters') {
+        if (navWrapper) navWrapper.style.display = 'none';
+        const year = YEARS.find(y => y.id === state.activeYear) || YEARS[0];
+        const semCards = year.semesters.map(sem => {
+            const cnt = getFilesInSem(sem.id).length;
+            const subjCount = getSubjects(sem.id).length;
+            return `
+                <div class="res-picker-card res-picker-${year.id}" onclick="selectResourceSem('${year.id}','${sem.id}')" role="button" tabindex="0">
+                    <div class="res-picker-badge">${escHtml(year.label)}</div>
+                    <h2 class="res-picker-title">${escHtml(sem.label)}</h2>
+                    <p class="res-picker-meta">${subjCount} subject${subjCount !== 1 ? 's' : ''} · ${cnt} file${cnt !== 1 ? 's' : ''}</p>
+                    <span class="res-picker-cta">Open Resources →</span>
+                </div>
+            `;
+        }).join('');
+
+        panels.innerHTML = `
+            <div class="res-picker-wrap">
+                <div class="res-picker-topbar">
+                    <button class="btn btn-ghost res-back-btn" onclick="backToResourceYears()">← All Years</button>
+                </div>
+                <div class="res-picker-header">
+                    <h2 class="res-picker-heading">${escHtml(year.label)}</h2>
+                    <p class="res-picker-sub">Select a semester to view subjects and files</p>
+                </div>
+                <div class="res-sems-grid">${semCards}</div>
+            </div>
+        `;
+        return;
+    }
+
+    if (navWrapper) navWrapper.style.display = 'flex';
+    const backBtn = document.createElement('button');
+    backBtn.className = 'tab-btn res-nav-back';
+    backBtn.textContent = '← Years';
+    backBtn.onclick = backToResourceYears;
+    nav.appendChild(backBtn);
 
     YEARS.forEach(year => {
         const btn = document.createElement('button');

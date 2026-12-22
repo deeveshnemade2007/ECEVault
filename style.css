@@ -2147,6 +2147,153 @@ body.admin-mode.on-resources-tab .upload-fab {
 }
 
 /* =========================
+   RESOURCES YEAR & SEM PICKER
+========================= */
+
+.res-picker-wrap {
+    max-width: 980px;
+    margin: 1rem auto 3rem;
+}
+
+.res-picker-topbar {
+    margin-bottom: 1rem;
+}
+
+.res-back-btn {
+    padding: 8px 16px;
+    font-size: 0.84rem;
+    border-radius: 50px;
+}
+
+.res-picker-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.res-picker-heading {
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+    font-weight: 800;
+    color: var(--text-primary);
+    margin: 0 0 0.4rem;
+}
+
+.res-picker-sub {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.res-years-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.4rem;
+}
+
+.res-sems-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.4rem;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.res-picker-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-top: 4px solid #0077ff;
+    border-radius: 18px;
+    padding: 1.75rem 1.5rem;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+
+.res-picker-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 34px rgba(0, 119, 255, 0.14);
+}
+
+.res-picker-y2 {
+    border-top-color: #0077ff;
+    background: linear-gradient(165deg, rgba(0, 119, 255, 0.09) 0%, var(--bg-card) 55%);
+}
+
+.res-picker-y2:hover {
+    border-color: #0077ff;
+}
+
+.res-picker-y3 {
+    border-top-color: #7c3aed;
+    background: linear-gradient(165deg, rgba(124, 58, 237, 0.1) 0%, var(--bg-card) 55%);
+}
+
+.res-picker-y3:hover {
+    border-color: #7c3aed;
+    box-shadow: 0 16px 34px rgba(124, 58, 237, 0.16);
+}
+
+.res-picker-y3 .res-picker-badge,
+.res-picker-y3 .res-picker-cta {
+    color: #8b5cf6;
+}
+
+.res-picker-y3 .res-picker-badge {
+    background: rgba(124, 58, 237, 0.14);
+}
+
+.res-picker-y4 {
+    border-top-color: #10b981;
+    background: linear-gradient(165deg, rgba(16, 185, 129, 0.1) 0%, var(--bg-card) 55%);
+}
+
+.res-picker-y4:hover {
+    border-color: #10b981;
+    box-shadow: 0 16px 34px rgba(16, 185, 129, 0.16);
+}
+
+.res-picker-y4 .res-picker-badge,
+.res-picker-y4 .res-picker-cta {
+    color: #10b981;
+}
+
+.res-picker-y4 .res-picker-badge {
+    background: rgba(16, 185, 129, 0.14);
+}
+
+.res-picker-badge {
+    width: fit-content;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #0077ff;
+    background: rgba(0, 119, 255, 0.12);
+    padding: 4px 11px;
+    border-radius: 50px;
+}
+
+.res-picker-title {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin: 0.2rem 0 0;
+}
+
+.res-picker-meta {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin: 0 0 0.6rem;
+}
+
+.res-picker-cta {
+    margin-top: auto;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #0077ff;
+}
+
+/* =========================
    YEAR-BASED RESOURCE THEMES
 ========================= */
 
@@ -2235,16 +2382,55 @@ body.admin-mode.on-resources-tab .upload-fab {
 }
 
 @media (max-width: 768px) {
+    .header {
+        padding: 0 0.45rem;
+    }
     .header-inner {
-        height: auto;
-        min-height: 64px;
-        flex-wrap: wrap;
-        gap: 8px;
-        padding: 8px 0;
+        height: 56px;
+        min-height: 56px;
+        flex-wrap: nowrap;
+        gap: 6px;
+        padding: 0;
+    }
+    .brand {
+        padding: 2px 6px;
+        border-radius: 8px;
+        flex-shrink: 0;
+    }
+    .brand-logo {
+        height: 30px;
     }
     .header-right {
-        flex-wrap: wrap;
-        gap: 6px;
+        order: -1;
+        flex-wrap: nowrap;
+        gap: 4px;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+    .header-right::-webkit-scrollbar {
+        display: none;
+    }
+    .nav-tab-btn,
+    .admin-login-btn,
+    .admin-logout-btn,
+    .about-btn {
+        padding: 5px 9px;
+        font-size: 0.72rem;
+        height: 32px;
+        white-space: nowrap;
+    }
+    .theme-toggle {
+        width: 32px;
+        height: 32px;
+        font-size: 0.88rem;
+    }
+    .admin-badge {
+        padding: 4px 8px;
+        font-size: 0.65rem;
+    }
+    .res-years-grid,
+    .res-sems-grid {
+        grid-template-columns: 1fr;
     }
     .home-hero {
         min-height: calc(100svh - 90px);
