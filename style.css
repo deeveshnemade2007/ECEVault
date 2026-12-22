@@ -2293,6 +2293,50 @@ body.admin-mode.on-resources-tab .upload-fab {
     color: #0077ff;
 }
 
+.res-focused-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+
+.res-focused-crumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.res-focused-year {
+    color: var(--text-muted);
+}
+
+.res-focused-sep {
+    color: var(--text-muted);
+}
+
+.res-focused-sem {
+    color: var(--text-primary);
+}
+
+#yearpanel-y2 .res-focused-sem {
+    color: #0077ff;
+}
+
+#yearpanel-y3 .res-focused-sem {
+    color: #8b5cf6;
+}
+
+#yearpanel-y4 .res-focused-sem {
+    color: #10b981;
+}
+
 /* =========================
    YEAR-BASED RESOURCE THEMES
 ========================= */

@@ -603,30 +603,28 @@ function renderYearTabs() {
         return;
     }
 
-    if (navWrapper) navWrapper.style.display = 'flex';
-    const backBtn = document.createElement('button');
-    backBtn.className = 'tab-btn res-nav-back';
-    backBtn.textContent = '← Years';
-    backBtn.onclick = backToResourceYears;
-    nav.appendChild(backBtn);
+    if (navWrapper) navWrapper.style.display = 'none';
 
-    YEARS.forEach(year => {
-        const btn = document.createElement('button');
-        btn.className = `tab-btn ${year.id === state.activeYear ? 'active' : ''}`;
-        btn.textContent = year.label;
-        btn.id = `yearbtn-${year.id}`;
-        btn.onclick = () => {
-            state.activeYear = year.id;
-            renderYearTabs();
-        };
-        nav.appendChild(btn);
+    const year = YEARS.find(y => y.id === state.activeYear) || YEARS[0];
+    if (!state.activeSem[year.id]) state.activeSem[year.id] = year.semesters[0].id;
+    const semId = state.activeSem[year.id];
+    const sem = year.semesters.find(s => s.id === semId) || year.semesters[0];
 
-        const panel = document.createElement('div');
-        panel.className = `year-panel ${year.id === state.activeYear ? 'active' : ''}`;
-        panel.id = `yearpanel-${year.id}`;
-        panel.innerHTML = renderSemesterTabs(year);
-        panels.appendChild(panel);
-    });
+    panels.innerHTML = `
+        <div class="year-panel active res-single-sem-panel" id="yearpanel-${year.id}">
+            <div class="res-focused-bar">
+                <button class="btn btn-ghost res-back-btn" onclick="backToResourceSemesters()">← Back</button>
+                <div class="res-focused-crumb">
+                    <span class="res-focused-year">${escHtml(year.label)}</span>
+                    <span class="res-focused-sep">/</span>
+                    <span class="res-focused-sem">${escHtml(sem.label)}</span>
+                </div>
+            </div>
+            <div class="sem-panel active" id="sempanel-${sem.id}">
+                ${renderSubjectArea(sem.id)}
+            </div>
+        </div>
+    `;
 }
 
 function renderSemesterTabs(year) {
