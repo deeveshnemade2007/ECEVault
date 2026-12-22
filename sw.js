@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ecevault-cache-v2';
+const CACHE_NAME = 'ecevault-cache-v3';
 
 const APP_SHELL = [
     '/',
