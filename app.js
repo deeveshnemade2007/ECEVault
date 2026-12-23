@@ -725,7 +725,7 @@ function renderCategoryBlocks(semId, subject, files, q='') {
       (f.desc||'').toLowerCase().includes(q.toLowerCase())
     );
     const cc        = getCatClass(cat.id);
-    const collapsed = catFiles.length === 0 ? 'collapsed' : '';
+    const collapsed = q && catFiles.length > 0 ? '' : 'collapsed';
     html += `<div class="category-section cat-${cc} ${collapsed}">
       <div class="category-header" onclick="toggleCategory(this.parentElement)">
         <div class="category-title">
