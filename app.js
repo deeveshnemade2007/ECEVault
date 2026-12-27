@@ -141,6 +141,7 @@ let state = {
     files: [], // file metadata array
     activeMainTab: 'home',
     resourceStep: 'years', // 'years' | 'semesters' | 'files'
+    resourceOrigin: 'picker', // 'picker' | 'home'
     activeYear: YEARS[0].id,
     activeSem: {},
     activeSubject: {},
@@ -409,6 +410,7 @@ function switchMainTab(tab, keepStep = false) {
     } else {
         if (!keepStep) {
             state.resourceStep = 'years';
+            state.resourceOrigin = 'picker';
         }
         homeView.classList.remove('active');
         resourcesView.classList.add('active');
@@ -423,6 +425,7 @@ function openSemesterFromHome(yearId, semId) {
     state.activeYear = yearId;
     state.activeSem[yearId] = semId;
     state.resourceStep = 'files';
+    state.resourceOrigin = 'home';
     switchMainTab('resources', true);
 }
 
@@ -448,6 +451,10 @@ function backToResourceYears() {
 }
 
 function backToResourceSemesters() {
+    if (state.resourceOrigin === 'home') {
+        switchMainTab('home');
+        return;
+    }
     state.resourceStep = 'semesters';
     renderYearTabs();
     window.scrollTo({ top: 0, behavior: 'smooth' });
