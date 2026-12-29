@@ -1,10 +1,11 @@
-const CACHE_NAME = 'ecevault-cache-v3';
+const CACHE_NAME = 'ecevault-cache-v4';
 
 const APP_SHELL = [
     '/',
     '/index.html',
     '/about.html',
     '/style.css',
+    '/bg-effect.js',
     '/app.js',
     '/logo.png',
     '/logo-dark.png',

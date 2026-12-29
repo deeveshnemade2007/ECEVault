@@ -47,6 +47,39 @@
             transition: .3s;
         }
         
+        .interactive-bg-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        #interactiveBgCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .interactive-bg-vignette {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 35%, rgba(6, 11, 24, 0.12) 0%, rgba(6, 11, 24, 0.56) 68%, rgba(6, 11, 24, 0.88) 100%);
+        }
+
+        [data-theme="light"] .interactive-bg-vignette {
+            background: radial-gradient(circle at 50% 35%, rgba(240, 244, 248, 0.08) 0%, rgba(240, 244, 248, 0.55) 70%, rgba(240, 244, 248, 0.88) 100%);
+        }
+
+        header,
+        .container,
+        footer {
+            position: relative;
+            z-index: 1;
+        }
+
         header {
             display: flex;
             justify-content: space-between;
@@ -238,7 +271,40 @@
             .logo {
                 width: 110px;
             }
-            header {
+            .interactive-bg-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        #interactiveBgCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .interactive-bg-vignette {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 35%, rgba(6, 11, 24, 0.12) 0%, rgba(6, 11, 24, 0.56) 68%, rgba(6, 11, 24, 0.88) 100%);
+        }
+
+        [data-theme="light"] .interactive-bg-vignette {
+            background: radial-gradient(circle at 50% 35%, rgba(240, 244, 248, 0.08) 0%, rgba(240, 244, 248, 0.55) 70%, rgba(240, 244, 248, 0.88) 100%);
+        }
+
+        header,
+        .container,
+        footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
                 padding: 12px 4%;
             }
         }
@@ -246,6 +312,11 @@
 </head>
 
 <body>
+
+    <div class="interactive-bg-layer" aria-hidden="true">
+        <canvas id="interactiveBgCanvas"></canvas>
+        <div class="interactive-bg-vignette"></div>
+    </div>
 
     <header>
         <a href="index.html">
@@ -317,9 +388,10 @@
     </main>
 
     <footer>
-        © 2026 ECEVault. Every Resource. One Place.
+        © 2026 ECEVAULT · Department of Electronics and Computer Engineering · Created by Deevesh Nemade
     </footer>
 
+    <script src="bg-effect.js"></script>
     <script>
         const THEME_KEY = 'ecevault_theme';
 
@@ -346,6 +418,9 @@
 
         const savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
         applyAboutTheme(savedTheme);
+        if (typeof initInteractiveBackground === 'function') {
+            initInteractiveBackground();
+        }
     </script>
 
 </body>
