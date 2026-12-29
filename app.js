@@ -406,7 +406,7 @@ function switchMainTab(tab, keepStep = false) {
         homeView.classList.add('active');
         resourcesView.classList.remove('active');
         if (homeBtn) homeBtn.classList.add('active');
-        document.body.classList.remove('on-resources-tab');
+        document.body.classList.remove('on-resources-tab', 'in-semester-view');
     } else {
         if (!keepStep) {
             state.resourceStep = 'years';
@@ -424,6 +424,7 @@ function switchMainTab(tab, keepStep = false) {
 function openSemesterFromHome(yearId, semId) {
     state.activeYear = yearId;
     state.activeSem[yearId] = semId;
+    delete state.activeSubject[semId];
     state.resourceStep = 'files';
     state.resourceOrigin = 'home';
     switchMainTab('resources', true);
@@ -439,6 +440,7 @@ function selectResourceYear(yearId) {
 function selectResourceSem(yearId, semId) {
     state.activeYear = yearId;
     state.activeSem[yearId] = semId;
+    delete state.activeSubject[semId];
     state.resourceStep = 'files';
     renderYearTabs();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -552,6 +554,9 @@ function renderYearTabs() {
     const navWrapper = nav ? nav.parentElement : null;
     nav.innerHTML = panels.innerHTML = '';
 
+    const inSemView = state.activeMainTab === 'resources' && state.resourceStep === 'files';
+    document.body.classList.toggle('in-semester-view', inSemView);
+
     if (state.resourceStep === 'years') {
         if (navWrapper) navWrapper.style.display = 'none';
         const cards = YEARS.map(year => {
@@ -663,8 +668,7 @@ function switchSem(yearId, semId) {
 
 function renderSubjectArea(semId) {
   const subjects = getSubjects(semId);
-  if (!state.activeSubject[semId] && subjects[0]) state.activeSubject[semId] = subjects[0];
-  const active = state.activeSubject[semId] || null;
+  const active = subjects.includes(state.activeSubject[semId]) ? state.activeSubject[semId] : null;
 
   let html = `<div class="subject-area" id="subjectarea-${semId}">
     <div class="subject-tabs-header" id="subjtabs-${semId}">`;
@@ -694,6 +698,13 @@ function renderSubjectArea(semId) {
       <p>${isAdmin ? 'Click "Add Subject" above to get started.' : 'No subjects have been added yet.'}</p>
     </div>`;
   } else {
+    if (!active) {
+      html += `<div class="no-subject-state" id="choose-subject-prompt-${semId}">
+        <div class="icon">📂</div>
+        <h3>Select a Subject</h3>
+        <p>Choose a subject above to view its resources.</p>
+      </div>`;
+    }
     subjects.forEach(subj => {
       html += `<div class="subject-panel ${subj===active?'active':''}"
         id="subjpanel-${semId}-${escId(subj)}">
@@ -802,6 +813,8 @@ function toggleCategory(section) { section.classList.toggle('collapsed'); }
 // ── NAVIGATION ────────────────────────────────────────
 function switchSubject(semId, subject) {
   state.activeSubject[semId] = subject;
+  const prompt = document.getElementById(`choose-subject-prompt-${semId}`);
+  if (prompt) prompt.style.display = 'none';
   const wrapper = document.getElementById(`subjectarea-${semId}`);
   if (!wrapper) return;
   wrapper.querySelectorAll('.subject-tab-btn').forEach(b => b.classList.remove('active'));

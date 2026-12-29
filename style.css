@@ -944,7 +944,7 @@ body.admin-mode .btn-admin-action {
     animation: none;
 }
 
-body.admin-mode.on-resources-tab .upload-fab {
+body.admin-mode.in-semester-view .upload-fab {
     display: flex;
 }
 
