@@ -256,7 +256,7 @@ body.admin-mode .admin-badge {
 }
 
 .admin-login-btn {
-    display: flex;
+    display: none;
     align-items: center;
     gap: 7px;
     padding: 7px 14px;
@@ -269,6 +269,10 @@ body.admin-mode .admin-badge {
     font-weight: 500;
     cursor: pointer;
     transition: all .25s;
+}
+
+body.device-admin-enabled:not(.admin-mode) .admin-login-btn {
+    display: flex;
 }
 
 .admin-login-btn:hover {
@@ -1773,9 +1777,30 @@ body.on-resources-tab .interactive-bg-layer {
 }
 
 .header,
-.main-container {
+.main-container,
+.site-footer {
     position: relative;
     z-index: 1;
+}
+
+.site-footer {
+    text-align: center;
+    padding: 1.8rem 1rem 2.2rem;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    line-height: 1.6;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+.site-footer .footer-credit {
+    margin-top: 4px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-weight: 500;
 }
 
 .home-hero {

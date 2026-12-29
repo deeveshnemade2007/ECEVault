@@ -1103,6 +1103,9 @@ document.addEventListener('keydown', e => {
 
 // ── INIT ─────────────────────────────────────────────
 async function init() {
+  // Device-only Admin button visibility (hidden from public visitors)
+  initDeviceAdminAccess();
+
   // Apply saved theme
   const savedTheme = localStorage.getItem('ecevault_theme') || 'dark';
   applyTheme(savedTheme);
@@ -1205,6 +1208,7 @@ function initInteractiveBackground() {
     vy: 0,
     speed: 0,
     active: false,
+    overBox: false,
     lastWaveTime: 0,
   };
 
@@ -1280,7 +1284,7 @@ function initInteractiveBackground() {
     pointer.speed = Math.hypot(pointer.vx, pointer.vy);
 
     const now = performance.now();
-    if (!reducedMotion && pointer.speed >= WAVE_MIN_SPEED && now - pointer.lastWaveTime >= WAVE_COOLDOWN) {
+    if (!reducedMotion && !pointer.overBox && pointer.speed >= WAVE_MIN_SPEED && now - pointer.lastWaveTime >= WAVE_COOLDOWN) {
       const boost = Math.min(pointer.speed / 48, 1.8);
       waves.push({
         x: pointer.x,
@@ -1332,17 +1336,19 @@ function initInteractiveBackground() {
           const dx = node.x - pointer.x;
           const dy = node.y - pointer.y;
           const distSq = dx * dx + dy * dy;
-          if (distSq < REPULSE_RADIUS * REPULSE_RADIUS) {
+          const activeRadius = pointer.overBox ? REPULSE_RADIUS * 0.6 : REPULSE_RADIUS;
+          if (distSq < activeRadius * activeRadius) {
             const dist = Math.sqrt(distSq) || 0.001;
-            const falloff = 1 - dist / REPULSE_RADIUS;
-            energy = falloff;
+            const falloff = 1 - dist / activeRadius;
+            const boxDamp = pointer.overBox ? 0.25 : 1;
+            energy = falloff * boxDamp;
             const nx = dx / dist;
             const ny = dy / dist;
             const speedMult = 1 + Math.min(pointer.speed * 0.09, 2.5);
-            const force = falloff * falloff * 0.85 * speedMult * step;
-            node.vx += nx * force + pointer.vx * falloff * 0.035 * step;
-            node.vy += ny * force + pointer.vy * falloff * 0.035 * step;
-            if (dist < 115) nearestNodes.push({ node, dist });
+            const force = falloff * falloff * 0.85 * speedMult * boxDamp * step;
+            node.vx += nx * force + pointer.vx * falloff * 0.035 * boxDamp * step;
+            node.vy += ny * force + pointer.vy * falloff * 0.035 * boxDamp * step;
+            if (!pointer.overBox && dist < 115) nearestNodes.push({ node, dist });
           }
         }
 
@@ -1485,9 +1491,23 @@ function initInteractiveBackground() {
 
   resize();
   window.addEventListener('resize', resize);
-  window.addEventListener('mousemove', e => updatePointer(e.clientX, e.clientY), { passive: true });
+  window.addEventListener('mousemove', e => {
+    pointer.overBox = Boolean(
+      e.target &&
+      e.target.closest &&
+      e.target.closest('.home-sem-card, .home-desktop-stats, .home-float-card, .res-picker-card, .file-card, .modal, .header, .site-footer, button, a')
+    );
+    updatePointer(e.clientX, e.clientY);
+  }, { passive: true });
   window.addEventListener('touchmove', e => {
-    if (e.touches.length > 0) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+    if (e.touches.length > 0) {
+      pointer.overBox = Boolean(
+        e.target &&
+        e.target.closest &&
+        e.target.closest('.home-sem-card, .home-desktop-stats, .home-float-card, .res-picker-card, .file-card, .modal, .header, .site-footer, button, a')
+      );
+      updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+    }
   }, { passive: true });
   document.addEventListener('mouseleave', clearPointer);
   window.addEventListener('blur', clearPointer);
@@ -1506,5 +1526,56 @@ function initInteractiveBackground() {
   if (!reducedMotion) {
     lastTime = performance.now();
     rafId = window.requestAnimationFrame(loop);
+  }
+}
+
+// ── DEVICE-ONLY ADMIN BUTTON VISIBILITY ──────────────
+function initDeviceAdminAccess() {
+  const DEVICE_KEY = 'ecevault_device_admin';
+  const params = new URLSearchParams(window.location.search);
+
+  if (params.get('admin') === '1') {
+    localStorage.setItem(DEVICE_KEY, '1');
+    params.delete('admin');
+    const cleanUrl = window.location.pathname + (params.toString() ? `?${params.toString()}` : '') + window.location.hash;
+    window.history.replaceState({}, '', cleanUrl);
+  } else if (params.get('admin') === '0') {
+    localStorage.removeItem(DEVICE_KEY);
+    params.delete('admin');
+    const cleanUrl = window.location.pathname + (params.toString() ? `?${params.toString()}` : '') + window.location.hash;
+    window.history.replaceState({}, '', cleanUrl);
+  }
+
+  if (localStorage.getItem(DEVICE_KEY) === '1') {
+    document.body.classList.add('device-admin-enabled');
+  }
+
+  // Secret keyboard shortcut (Ctrl+Shift+A) on laptop
+  document.addEventListener('keydown', e => {
+    if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+      e.preventDefault();
+      localStorage.setItem(DEVICE_KEY, '1');
+      document.body.classList.add('device-admin-enabled');
+      openModal('pwModal');
+    }
+  });
+
+  // Secret 5-tap on footer on mobile/laptop
+  const footer = document.getElementById('siteFooter');
+  if (footer) {
+    let taps = 0;
+    let tapTimer = null;
+    footer.addEventListener('click', () => {
+      taps++;
+      clearTimeout(tapTimer);
+      if (taps >= 5) {
+        taps = 0;
+        localStorage.setItem(DEVICE_KEY, '1');
+        document.body.classList.add('device-admin-enabled');
+        openModal('pwModal');
+      } else {
+        tapTimer = setTimeout(() => { taps = 0; }, 1200);
+      }
+    });
   }
 }
