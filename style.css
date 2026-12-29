@@ -1784,23 +1784,28 @@ body.on-resources-tab .interactive-bg-layer {
 }
 
 .site-footer {
-    text-align: center;
-    padding: 1.8rem 1rem 2.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding: 1.4rem 1.5rem;
     border-top: 1px solid var(--border-color);
     color: var(--text-muted);
     font-size: 0.82rem;
     line-height: 1.6;
 }
 
-.site-footer p {
-    margin: 0;
+.site-footer .footer-name {
+    color: #0077ff;
+    font-weight: 600;
 }
 
-.site-footer .footer-credit {
-    margin-top: 4px;
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-    font-weight: 500;
+@media (max-width: 768px) {
+    .site-footer {
+        justify-content: center;
+        text-align: center;
+    }
 }
 
 .home-hero {
@@ -1971,16 +1976,14 @@ body.on-resources-tab .interactive-bg-layer {
 .home-years-container {
     display: flex;
     flex-direction: column;
-    gap: 2.2rem;
-    max-width: 920px;
-    margin: 0 auto;
-    padding: 1.5rem 0 3rem;
+    gap: 3rem;
+    padding: 2rem 0 3.5rem;
 }
 
 .home-year-block {
     display: flex;
     flex-direction: column;
-    gap: 0.9rem;
+    gap: 1.25rem;
 }
 
 .home-year-header {
@@ -1990,7 +1993,7 @@ body.on-resources-tab .interactive-bg-layer {
 }
 
 .home-year-heading {
-    font-size: 1.2rem;
+    font-size: 1.35rem;
     font-weight: 800;
     letter-spacing: -0.01em;
     color: var(--text-primary);
@@ -2007,16 +2010,16 @@ body.on-resources-tab .interactive-bg-layer {
 .home-semesters-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
+    gap: 1.4rem;
 }
 
 .home-sem-card {
     position: relative;
     background: var(--bg-card);
     border: 1px solid var(--border-color);
-    border-top: 3px solid #0077ff;
-    border-radius: 14px;
-    padding: 1rem 1.15rem;
+    border-top: 4px solid #0077ff;
+    border-radius: 18px;
+    padding: 1.5rem 1.6rem;
     cursor: pointer;
     transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
     display: flex;
@@ -2072,38 +2075,38 @@ body.on-resources-tab .interactive-bg-layer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 0.45rem;
+    margin-bottom: 0.75rem;
 }
 
 .home-year-badge {
-    font-size: 0.65rem;
+    font-size: 0.7rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     color: var(--accent-primary);
     background: rgba(0, 119, 255, 0.12);
-    padding: 3px 9px;
+    padding: 4px 10px;
     border-radius: 50px;
 }
 
 .home-sem-count {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: 600;
     color: var(--text-muted);
 }
 
 .home-sem-title {
-    font-size: 1.1rem;
+    font-size: 1.35rem;
     font-weight: 800;
     color: var(--text-primary);
-    margin: 0 0 0.55rem;
+    margin: 0 0 0.9rem;
 }
 
 .home-subject-list {
     margin: 0;
-    padding-left: 1.05rem;
+    padding-left: 1.15rem;
     color: var(--text-secondary);
-    font-size: 0.78rem;
-    line-height: 1.5;
+    font-size: 0.86rem;
+    line-height: 1.7;
     flex: 1;
 }
 
@@ -2115,10 +2118,10 @@ body.on-resources-tab .interactive-bg-layer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-top: 0.75rem;
-    padding-top: 0.6rem;
+    margin-top: 1.15rem;
+    padding-top: 0.85rem;
     border-top: 1px dashed var(--border-color);
-    font-size: 0.76rem;
+    font-size: 0.82rem;
     font-weight: 600;
     color: var(--text-primary);
 }
