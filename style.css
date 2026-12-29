@@ -84,6 +84,9 @@ body {
     background: var(--bg-primary);
     color: var(--text-primary);
     min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
     overflow-x: hidden;
     line-height: 1.6;
     transition: background .35s ease, color .25s ease;
@@ -315,9 +318,11 @@ body.admin-mode .admin-logout-btn {
    =========================== */
 
 .main-container {
+    width: 100%;
     max-width: 1400px;
     margin: 0 auto;
     padding: 2rem;
+    flex: 1 0 auto;
     position: relative;
     z-index: 1;
 }
@@ -1784,12 +1789,14 @@ body.on-resources-tab .interactive-bg-layer {
 }
 
 .site-footer {
+    width: 100%;
+    margin-top: auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 8px 16px;
-    padding: 1.4rem 1.5rem;
+    padding: 1.25rem 2rem;
     border-top: 1px solid var(--border-color);
     color: var(--text-muted);
     font-size: 0.82rem;
