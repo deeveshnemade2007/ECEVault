@@ -1741,6 +1741,43 @@ body.admin-mode.on-resources-tab .upload-fab {
     display: block;
 }
 
+.interactive-bg-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    display: block;
+}
+
+body.on-resources-tab .interactive-bg-layer {
+    display: none;
+}
+
+#interactiveBgCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.interactive-bg-vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 35%, rgba(6, 11, 24, 0.12) 0%, rgba(6, 11, 24, 0.56) 68%, rgba(6, 11, 24, 0.88) 100%);
+}
+
+[data-theme="light"] .interactive-bg-vignette {
+    background: radial-gradient(circle at 50% 35%, rgba(240, 244, 248, 0.08) 0%, rgba(240, 244, 248, 0.55) 70%, rgba(240, 244, 248, 0.88) 100%);
+}
+
+.header,
+.main-container {
+    position: relative;
+    z-index: 1;
+}
+
 .home-hero {
     min-height: calc(100vh - 70px);
     min-height: calc(100svh - 70px);
@@ -1751,10 +1788,6 @@ body.admin-mode.on-resources-tab .upload-fab {
     padding: 2rem 1rem 3rem;
     position: relative;
     overflow: hidden;
-    background-image:
-        radial-gradient(circle at 50% 42%, rgba(0, 119, 255, 0.14) 0%, transparent 58%),
-        radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
-    background-size: 100% 100%, 28px 28px;
 }
 
 .home-hero-content {
