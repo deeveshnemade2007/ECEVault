@@ -312,6 +312,31 @@ body.admin-mode .admin-logout-btn {
     display: flex;
 }
 
+.admin-syllabus-btn {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    background: rgba(0, 119, 255, 0.12);
+    border: 1px solid rgba(0, 119, 255, 0.32);
+    border-radius: 50px;
+    color: var(--accent-primary);
+    font-family: 'Inter', sans-serif;
+    font-size: .78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .25s;
+}
+
+.admin-syllabus-btn:hover {
+    background: rgba(0, 119, 255, 0.22);
+    border-color: var(--accent-primary);
+}
+
+body.admin-mode .admin-syllabus-btn {
+    display: flex;
+}
+
 
 /* ===========================
    LAYOUT
@@ -2125,12 +2150,63 @@ body.on-resources-tab .interactive-bg-layer {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
     margin-top: 1.15rem;
     padding-top: 0.85rem;
     border-top: 1px dashed var(--border-color);
     font-size: 0.82rem;
     font-weight: 600;
     color: var(--text-primary);
+}
+
+.home-sem-footer-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.home-syllabus-btn {
+    padding: 5px 12px;
+    border-radius: 50px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.home-syllabus-btn:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+}
+
+.home-admin-syllabus-btn {
+    padding: 5px 10px;
+    border-radius: 50px;
+    border: 1px solid rgba(0, 119, 255, 0.35);
+    background: rgba(0, 119, 255, 0.12);
+    color: var(--accent-primary);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.home-admin-syllabus-btn:hover {
+    background: rgba(0, 119, 255, 0.24);
+}
+
+.home-explore-link {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
 }
 
 .home-sem-arrow {
@@ -2532,6 +2608,7 @@ body.on-resources-tab .interactive-bg-layer {
     .nav-tab-btn,
     .admin-login-btn,
     .admin-logout-btn,
+    .admin-syllabus-btn,
     .about-btn {
         padding: 5px 9px;
         font-size: 0.72rem;

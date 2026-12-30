@@ -192,9 +192,23 @@ async function handleApi(req, res) {
                 subjects[row.sem_id].push(row.name);
             }
 
+            const files = [];
+            const syllabi = {};
+            for (const row of filesResult.data || []) {
+                const formatted = fileForFrontend(row);
+                if (row.subject === "__SYLLABUS__") {
+                    if (!syllabi[row.sem_id]) {
+                        syllabi[row.sem_id] = formatted;
+                    }
+                } else {
+                    files.push(formatted);
+                }
+            }
+
             return json(res, {
                 subjects,
-                files: (filesResult.data || []).map(fileForFrontend)
+                files,
+                syllabi
             });
         }
 
@@ -275,6 +289,19 @@ async function handleApi(req, res) {
 
             if (!id || !name || !subject || !semId) {
                 return json(res, { error: "Missing required file metadata" }, 400);
+            }
+
+            if (subject === "__SYLLABUS__") {
+                const { data: oldSyllabi } = await db
+                    .from("files")
+                    .select("id,storage_path")
+                    .eq("sem_id", semId)
+                    .eq("subject", "__SYLLABUS__");
+
+                if (oldSyllabi && oldSyllabi.length > 0) {
+                    await removeStoredFiles(db, oldSyllabi.map(s => s.storage_path)).catch(() => {});
+                    await db.from("files").delete().eq("sem_id", semId).eq("subject", "__SYLLABUS__");
+                }
             }
 
             const { error: insertError } = await db.from("files").insert({

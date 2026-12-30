@@ -139,6 +139,7 @@ let isAdmin = false;
 let state = {
     subjects: {}, // { semId: string[] }
     files: [], // file metadata array
+    syllabi: {}, // { semId: fileMetadata }
     activeMainTab: 'home',
     resourceStep: 'years', // 'years' | 'semesters' | 'files'
     resourceOrigin: 'picker', // 'picker' | 'home'
@@ -209,6 +210,7 @@ async function loadFromServer() {
     const data = await apiGet('/api/data');
     state.subjects = data.subjects || {};
     state.files = data.files || [];
+    state.syllabi = data.syllabi || {};
 }
 
 // ── THEME ──────────────────────────────────────────────
@@ -495,8 +497,11 @@ function renderHomeView() {
                             ${sem.subjects.map(subj => `<li>${escHtml(subj)}</li>`).join('')}
                         </ul>
                         <div class="home-sem-footer">
-                            <span>Explore Resources</span>
-                            <span class="home-sem-arrow">→</span>
+                            <div class="home-sem-footer-left">
+                                <button type="button" class="home-syllabus-btn" onclick="event.stopPropagation(); viewSemesterSyllabus('${sem.semId}')">📄 View Syllabus</button>
+                                ${isAdmin ? `<button type="button" class="home-admin-syllabus-btn" onclick="event.stopPropagation(); openSyllabusModal('${sem.semId}')">${state.syllabi[sem.semId] ? '✏️ Update' : '＋ Add'}</button>` : ''}
+                            </div>
+                            <span class="home-explore-link">Explore Resources <span class="home-sem-arrow">→</span></span>
                         </div>
                     </div>
                 `).join('')}
@@ -969,6 +974,61 @@ async function submitUpload() {
     state.activeSubject[semId] = subject;
     refreshSemArea(semId);
   }, 600);
+}
+
+function viewSemesterSyllabus(semId) {
+  const syllabus = state.syllabi && state.syllabi[semId];
+  if (!syllabus) {
+    toast('Syllabus has not been uploaded for this semester yet.', 'info');
+    return;
+  }
+  viewFile(syllabus.id);
+}
+
+function openSyllabusModal(defaultSemId) {
+  const select = document.getElementById('syllabusSemSelect');
+  const fileInput = document.getElementById('syllabusFileInput');
+  if (select && defaultSemId) select.value = defaultSemId;
+  if (fileInput) fileInput.value = '';
+  openModal('syllabusModal');
+}
+
+async function submitSyllabusUpload() {
+  const semId = document.getElementById('syllabusSemSelect').value;
+  const fileInput = document.getElementById('syllabusFileInput');
+  const file = fileInput && fileInput.files && fileInput.files[0];
+  const btn = document.getElementById('syllabusSubmitBtn');
+
+  if (!file) {
+    toast('Please choose a syllabus file first.', 'error');
+    return;
+  }
+
+  btn.disabled = true;
+  btn.innerHTML = '<span class="loading-spinner"></span> Saving...';
+
+  try {
+    const result = await apiUploadFile(file, semId, '__SYLLABUS__', 'Syllabus', 'Semester Syllabus');
+    state.syllabi[semId] = {
+      id: result.id,
+      name: file.name,
+      semId,
+      subject: '__SYLLABUS__',
+      category: 'Syllabus',
+      size: file.size,
+      mimeType: file.type || 'application/octet-stream',
+      date: new Date().toISOString(),
+      desc: 'Semester Syllabus',
+    };
+    closeModal('syllabusModal');
+    toast('Syllabus saved successfully!', 'success');
+    renderHomeView();
+  } catch (e) {
+    toast('Failed to upload syllabus: ' + e.message, 'error');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '⬆ Save Syllabus';
+  }
 }
 
 // ── DELETE FILE ───────────────────────────────────────

@@ -47,6 +47,11 @@
                     <span class="dot"></span> ADMIN
                 </div>
 
+                <!-- Add Syllabus (Admin Only) -->
+                <button class="admin-syllabus-btn" onclick="openSyllabusModal()" id="addSyllabusHeaderBtn">
+          📄 Add Syllabus
+        </button>
+
                 <!-- Logout -->
                 <button class="admin-logout-btn" onclick="logoutAdmin()" id="logoutBtn">
           🔓 Logout
@@ -132,6 +137,37 @@
             <div class="modal-footer">
                 <button class="btn btn-ghost" onclick="closeModal('addSubjectModal')">Cancel</button>
                 <button class="btn btn-primary" onclick="submitAddSubject()">✓ Add Subject</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== ADD SYLLABUS MODAL ===== -->
+    <div class="modal-overlay" id="syllabusModal">
+        <div class="modal" role="dialog" aria-labelledby="syllabusModalTitle" aria-modal="true">
+            <div class="modal-header">
+                <div class="modal-title" id="syllabusModalTitle"><span>📄</span> Add / Update Syllabus</div>
+                <button class="modal-close" onclick="closeModal('syllabusModal')" aria-label="Close">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label" for="syllabusSemSelect">Semester</label>
+                    <select id="syllabusSemSelect" class="form-select">
+                        <option value="sem3">Second Year — Semester 3</option>
+                        <option value="sem4">Second Year — Semester 4</option>
+                        <option value="sem5">Third Year — Semester 5</option>
+                        <option value="sem6">Third Year — Semester 6</option>
+                        <option value="sem7">Fourth Year — Semester 7</option>
+                        <option value="sem8">Fourth Year — Semester 8</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="syllabusFileInput">Syllabus File (PDF, Word, Image)</label>
+                    <input type="file" id="syllabusFileInput" class="form-input" accept=".pdf,.doc,.docx,image/*,*/*" />
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" onclick="closeModal('syllabusModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="submitSyllabusUpload()" id="syllabusSubmitBtn">⬆ Save Syllabus</button>
             </div>
         </div>
     </div>
